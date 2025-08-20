@@ -15,5 +15,10 @@ print(labels)
 one_hot = F.one_hot(labels, num_classes=num_classes).to(torch.float32)
 print(one_hot)
 
-pd = F.softmax(one_hot, dim=0)
+pd = F.softmax(one_hot, dim=1)
 print(pd)
+
+recovered = torch.argmax(pd, dim=1)
+print(recovered)
+
+assert torch.equal(labels, recovered)
