@@ -18,10 +18,8 @@ class AccuracyMetric(BaseMetric):
         self.total += targets.numel()
     def compute(self):
         # TODO: Return the result of accuracy as number of correct over total. If total is 0 or less, return 0
-        if self.total <= 0:
-            return 0
-        else:
-            return self.correct / self.total
+        acc = 0 if self.total <= 0 else self.correct / self.total
+        return acc
 
 # TODO: Research on MAE and implement update and compute
 class MAEMetric(BaseMetric):

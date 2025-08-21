@@ -11,7 +11,7 @@ class NormalizeColumn(BaseColumnTransformer):
     def transform(self, df):
         min = df[self.col].min()
         max = df[self.col].max()
-
+        
         try:
             df[self.col] = df[self.col].map(lambda x: (x - min) / (max - min))
         except ZeroDivisionError:

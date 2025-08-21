@@ -8,7 +8,7 @@
 import torch
 import numpy as np
 
-t = torch.randint(0, 101, (10,10), dtype=torch.float64, device='cpu')
+t = torch.rand((10, 10)) * 100
 print('Tensor:',t, 'Device:', t.device, 'Dtype:', t.dtype)
 
 dev = torch.device('cuda') if torch.cuda.is_available() else torch.device('cpu')
